@@ -36,7 +36,7 @@ pub struct AudioSpeechParameters {
 pub struct AudioTranscriptionParameters {
     /// The audio file object (not file name) to transcribe, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm.
     pub file: FileUpload,
-    /// ID of the model to use. Only whisper-1 is currently available.
+    /// ID of the model to use.
     pub model: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub languages: Option<Vec<String>>,

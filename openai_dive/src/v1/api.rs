@@ -10,6 +10,7 @@ use reqwest_eventsource::{Event, EventSource, RequestBuilderExt};
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 use std::collections::HashMap;
+use std::fmt;
 #[cfg(feature = "stream")]
 use std::pin::Pin;
 
@@ -18,7 +19,7 @@ use super::resources::shared::ResponseWrapper;
 const OPENAI_API_V1_ENDPOINT: &str = "https://api.openai.com/v1";
 const MIME_TYPE_APPLICATION_JSON: &str = "application/json";
 
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub struct Client {
     pub http_client: reqwest::Client,
     pub base_url: String,
@@ -26,6 +27,12 @@ pub struct Client {
     pub headers: Option<HashMap<String, String>>,
     pub organization: Option<String>,
     pub project: Option<String>,
+}
+
+impl fmt::Debug for Client {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Client").finish_non_exhaustive()
+    }
 }
 
 impl Client {
