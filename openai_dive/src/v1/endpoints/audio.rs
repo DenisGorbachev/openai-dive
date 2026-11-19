@@ -56,6 +56,14 @@ impl Audio<'_> {
             form = form.text("language", language.to_string());
         }
 
+        for language in parameters.languages.into_iter().flatten() {
+            form = form.text("languages[]", language);
+        }
+
+        for keyword in parameters.keywords.into_iter().flatten() {
+            form = form.text("keywords[]", keyword);
+        }
+
         if let Some(chunking_strategy) = parameters.chunking_strategy {
             form = form.text("chunking_strategy", chunking_strategy.to_string());
         }

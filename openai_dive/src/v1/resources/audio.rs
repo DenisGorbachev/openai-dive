@@ -38,6 +38,10 @@ pub struct AudioTranscriptionParameters {
     pub file: FileUpload,
     /// ID of the model to use. Only whisper-1 is currently available.
     pub model: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub languages: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub keywords: Option<Vec<String>>,
     /// The language of the input audio. Supplying the input language in ISO-639-1 format will improve accuracy and latency.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
